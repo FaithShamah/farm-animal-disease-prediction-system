@@ -493,7 +493,7 @@ def confidence_band(confidence: float) -> str:
 def render_sidebar() -> dict[str, bool]:
 	with st.sidebar:
 		if LOGO_PATH.exists():
-			st.image(str(LOGO_PATH), use_container_width=True)
+			st.image(str(LOGO_PATH), width="stretch")
 
 		st.markdown("<div class='sidebar-title'>FAMA Dashboard</div>", unsafe_allow_html=True)
 		st.markdown(
@@ -605,7 +605,7 @@ def main() -> None:
 				image = Image.open(uploaded_file)
 				prediction_data = predict_image(image)
 
-				st.image(image, caption="Uploaded image", use_container_width=True)
+				st.image(image, caption="Uploaded image", width="stretch")
 				confidence_value = prediction_data["confidence"]
 
 				if not prediction_data.get("is_supported", True):
@@ -686,7 +686,7 @@ def main() -> None:
 
 			table_df = top_df[["Condition", "Confidence %"]].copy()
 			table_df["Confidence %"] = table_df["Confidence %"].map(lambda value: f"{value:.1f}%")
-			st.dataframe(table_df, use_container_width=True, hide_index=True)
+			st.dataframe(table_df, width="stretch", hide_index=True)
 
 	st.markdown(
 		"""
